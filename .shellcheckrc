@@ -1,0 +1,12 @@
+# shellcheck設定ファイル
+
+# 外部ソースを許可（source や . コマンド）
+external-sources=true
+
+# 除外する警告（プロジェクト特性に応じて調整）
+# SC1090: Can't follow non-constant source
+# SC2034: 変数が未使用（環境変数として使用される場合）
+disable=SC1090,SC2034
+
+# BashとPOSIX互換性を強制
+shell=bash

@@ -1,0 +1,32 @@
+model_list:
+  # Primary: Qwen3-Coder 480B (OpenRouter free)
+  - model_name: coding-primary
+    litellm_params:
+      model: openrouter/qwen/qwen3-coder:free
+      api_key: os.environ/OPENROUTER_API_KEY
+
+  # Fallback 1: gpt-oss-120b (Groq free)
+  - model_name: coding-fallback1
+    litellm_params:
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+
+  # Fallback 2: Gemini 2.5 Flash (Google AI Studio)
+  - model_name: coding-fallback2
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+litellm_settings:
+  fallbacks:
+    - coding-primary:
+        - coding-fallback1
+        - coding-fallback2
+  context_window_fallbacks:
+    - coding-primary:
+        - coding-fallback2
+  num_retries: 2
+  request_timeout: 60
